@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Anjila AutoMobiles & Mahindra Showroom</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0047ab;
+            --secondary: #ff6b00;
+            --dark: #333;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            background-color: var(--primary);
+            color: white;
+            padding: 8px 0;
+            font-size: 0.9rem;
+        }
+
+        .header-top .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 20px;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            color: white;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+
+        .main-header {
+            padding: 15px 0;
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-img {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), #002d6e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-img::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0,0 L100,0 L100,100 L0,100 Z' fill='none' stroke='rgba(255,255,255,0.1)' stroke-width='2'/%3E%3C/svg%3E");
+        }
+
+        .logo-text h1 {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .logo-text p {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--secondary);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #e05a00;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid white;
+        }
+
+        .btn-outline:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        /* Page Content */
+        .page-content {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        .service-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-header {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .service-icon {
+            position: absolute;
+            bottom: -25px;
+            left: 30px;
+            width: 70px;
+            height: 70px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-content {
+            padding: 40px 30px 30px;
+        }
+
+        .service-content h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+
+        .service-content p {
+            margin-bottom: 20px;
+            color: var(--gray);
+        }
+
+        .service-features {
+            margin-bottom: 25px;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .service-features i {
+            color: var(--secondary);
+        }
+
+        /* Service Process */
+        .service-process {
+            background-color: white;
+            padding: 60px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 80px;
+        }
+
+        .process-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            counter-reset: step-counter;
+        }
+
+        .process-step {
+            text-align: center;
+            position: relative;
+            padding: 0 20px;
+        }
+
+        .process-step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .process-step h3 {
+            margin-top: 40px;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Service Packages */
+        .service-packages {
+            margin-bottom: 80px;
+        }
+
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .package-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .package-badge {
+            position: absolute;
+            top: 20px;
+            right: -30px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 8px 40px;
+            transform: rotate(45deg);
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .package-header {
+            background: linear-gradient(135deg, var(--primary), #002d6e);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .package-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .package-price {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .package-duration {
+            opacity: 0.9;
+        }
+
+        .package-features {
+            padding: 30px;
+        }
+
+        .package-features ul {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .package-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .package-features i {
+            color: var(--secondary);
+        }
+
+        /* Service Center */
+        .service-center {
+            background: linear-gradient(135deg, var(--primary) 0%, #002d6e 100%);
+            color: white;
+            padding: 60px 0;
+            border-radius: 10px;
+            margin-bottom: 80px;
+        }
+
+        .center-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .center-image {
+            height: 400px;
+            background: url('https://images.unsplash.com/photo-1486262492342-22b17786268f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');
+            background-size: cover;
+            background-position: center;
+            border-radius: 8px;
+        }
+
+        .center-info h2 {
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .center-info p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .center-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .center-feature {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .center-feature i {
+            font-size: 1.5rem;
+            color: var(--secondary);
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            margin-bottom: 80px;
+        }
+
+        .faq-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+        }
+
+        .faq-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .faq-question {
+            padding: 20px 30px;
+            background-color: var(--light);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            padding: 0 30px;
+            max-height: 0;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 20px 30px;
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 80px 0;
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            border-radius: 10px;
+        }
+
+        .cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--secondary);
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .center-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .faq-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                position: fixed;
+                top: 0;
+                right: -300px;
+                width: 280px;
+                height: 100vh;
+                background-color: white;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: right 0.3s;
+                z-index: 1001;
+                padding: 80px 20px 20px;
+            }
+            
+            nav.active {
+                right: 0;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            nav ul li {
+                margin-bottom: 15px;
+            }
+            
+            .overlay {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.5);
+                z-index: 1000;
+                display: none;
+            }
+            
+            /* .overlay.active {
+                display: block;
+            } */
+            
+            .header-top .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 5px;
+                text-align: center;
+            }
+            
+            .hero {
+                padding: 80px 0;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .center-features {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.3rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.7rem;
+            }
+            
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <!-- <div class="header-top">
+            <div class="container">
+                <div class="contact-info">
+                    <span><i class="fas fa-phone"></i> +977 98XXXXXXX</span>
+                    <span><i class="fas fa-envelope"></i> anjilaauto915@gmail.com</span>
+                    <span><i class="fas fa-map-marker-alt"></i> 
+              Tamgas, Gulmi,Nepal</span>
+                </div>
+                <div class="social-links">
+                     <a href="https://www.facebook.com/share/1a3s7zfHMZ/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div> -->
+        <div class="main-header">
+            <div class="container">
+                <div class="logo">
+                   <div class="logo-img">
+                <img src="logo.png" alt="Anjila Automobiles Logo" width="240" height="80" />
+
+            </div>
+                    <div class="logo-text">
+                        <h1>Anjila AutoMobiles</h1>
+                        <p>Mahindra Showroom, Gulmi</p>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="vehicles.html">Our Vehicles</a></li>
+                        <li><a href="services.html" class="active">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Mobile Menu Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Comprehensive Automotive Services</h2>
+            <p>From routine maintenance to major repairs, we provide complete automotive solutions to keep your Mahindra running at its best.</p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn">Explore Services</a>
+                <a href="contact.html" class="btn btn-outline">Book Service</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="page-content" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+                <p>Professional automotive care for your Mahindra vehicle with genuine parts and expert technicians</p>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div class="service-header" style="background-image: url('https://images.unsplash.com/photo-1621905252507-b35492cc74b4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        <div class="service-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Routine Maintenance</h3>
+                        <p>Keep your Mahindra in peak condition with our comprehensive maintenance services including oil changes, filter replacements, and fluid checks.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Oil & Filter Change</li>
+                            <li><i class="fas fa-check"></i> Brake Inspection</li>
+                            <li><i class="fas fa-check"></i> Tire Rotation</li>
+                            <li><i class="fas fa-check"></i> Fluid Top-ups</li>
+                            <li><i class="fas fa-check"></i> Battery Check</li>
+                        </ul>
+                        <a href="contact.html" class="btn">Schedule Service</a>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div class="service-header" style="background-image: url('https://images.unsplash.com/photo-1622037023122-8a4e8c8f4a5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        <div class="service-icon">
+                            <i class="fas fa-car-crash"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Body & Paint Repair</h3>
+                        <p>Professional collision repair and painting services to restore your vehicle's appearance and structural integrity after accidents.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Dent Removal</li>
+                            <li><i class="fas fa-check"></i> Scratch Repair</li>
+                            <li><i class="fas fa-check"></i> Panel Replacement</li>
+                            <li><i class="fas fa-check"></i> Color Matching</li>
+                            <li><i class="fas fa-check"></i> Rust Treatment</li>
+                        </ul>
+                        <a href="contact.html" class="btn">Get Estimate</a>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div class="service-header" style="background-image: url('https://images.unsplash.com/photo-1565689228864-4aa13d7c06c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        <div class="service-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Engine & Transmission</h3>
+                        <p>Expert diagnosis and repair of engine and transmission issues to ensure optimal performance and fuel efficiency.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Engine Diagnostics</li>
+                            <li><i class="fas fa-check"></i> Transmission Repair</li>
+                            <li><i class="fas fa-check"></i> Timing Belt Replacement</li>
+                            <li><i class="fas fa-check"></i> Fuel System Service</li>
+                            <li><i class="fas fa-check"></i> Performance Tuning</li>
+                        </ul>
+                        <a href="contact.html" class="btn">Diagnose Issue</a>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div class="service-header" style="background-image: url('https://images.unsplash.com/photo-1593941707882-a5bba5331f6a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        <div class="service-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Electrical Systems</h3>
+                        <p>Comprehensive electrical system services including battery replacement, alternator repair, and wiring diagnostics.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Battery Service</li>
+                            <li><i class="fas fa-check"></i> Alternator Repair</li>
+                            <li><i class="fas fa-check"></i> Starter Motor Service</li>
+                            <li><i class="fas fa-check"></i> Wiring Diagnostics</li>
+                            <li><i class="fas fa-check"></i> Lighting Systems</li>
+                        </ul>
+                        <a href="contact.html" class="btn">Fix Electrical Issue</a>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div class="service-header" style="background-image: url('https://images.unsplash.com/photo-1565689228864-4aa13d7c06c9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        <div class="service-icon">
+                            <i class="fas fa-tire"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>Tire Services</h3>
+                        <p>Complete tire services including sales, rotation, balancing, alignment, and puncture repair for optimal safety and performance.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> Tire Sales</li>
+                            <li><i class="fas fa-check"></i> Rotation & Balancing</li>
+                            <li><i class="fas fa-check"></i> Wheel Alignment</li>
+                            <li><i class="fas fa-check"></i> Puncture Repair</li>
+                            <li><i class="fas fa-check"></i> Tire Pressure Monitoring</li>
+                        </ul>
+                        <a href="contact.html" class="btn">Check Tires</a>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div class="service-header" style="background-image: url('https://images.unsplash.com/photo-1622037023122-8a4e8c8f4a5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');">
+                        <div class="service-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <h3>AC & Heating</h3>
+                        <p>Professional air conditioning and heating system services to keep you comfortable in all weather conditions.</p>
+                        <ul class="service-features">
+                            <li><i class="fas fa-check"></i> AC Gas Refill</li>
+                            <li><i class="fas fa-check"></i> Compressor Repair</li>
+                            <li><i class="fas fa-check"></i> Heater Core Service</li>
+                            <li><i class="fas fa-check"></i> Climate Control</li>
+                            <li><i class="fas fa-check"></i> System Diagnostics</li>
+                        </ul>
+                        <a href="contact.html" class="btn">Service AC</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Process -->
+            <div class="service-process">
+                <div class="section-title">
+                    <h2>Our Service Process</h2>
+                    <p>Simple, transparent steps to get your vehicle serviced with ease</p>
+                </div>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <h3>Book Appointment</h3>
+                        <p>Schedule your service online, by phone, or visit our showroom in Gulmi</p>
+                    </div>
+                    <div class="process-step">
+                        <h3>Vehicle Assessment</h3>
+                        <p>Our technicians perform a comprehensive inspection and provide a detailed estimate</p>
+                    </div>
+                    <div class="process-step">
+                        <h3>Approval & Service</h3>
+                        <p>We proceed with repairs only after your approval using genuine Mahindra parts</p>
+                    </div>
+                    <div class="process-step">
+                        <h3>Quality Check</h3>
+                        <p>Rigorous testing and quality assurance before returning your vehicle</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Packages -->
+            <div class="service-packages">
+                <div class="section-title">
+                    <h2>Service Packages</h2>
+                    <p>Affordable maintenance packages to keep your Mahindra in optimal condition</p>
+                </div>
+                <div class="packages-grid">
+                    <div class="package-card">
+                        <div class="package-header">
+                            <h3>Basic Care</h3>
+                            <div class="package-price">NPR 2,500</div>
+                            <div class="package-duration">One-time Service</div>
+                        </div>
+                        <div class="package-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Oil & Filter Change</li>
+                                <li><i class="fas fa-check"></i> Basic Inspection</li>
+                                <li><i class="fas fa-check"></i> Fluid Top-ups</li>
+                                <li><i class="fas fa-check"></i> Tire Pressure Check</li>
+                                <li><i class="fas fa-times"></i> Brake Inspection</li>
+                                <li><i class="fas fa-times"></i> Battery Check</li>
+                            </ul>
+                            <a href="contact.html" class="btn" style="width: 100%; text-align: center;">Choose Plan</a>
+                        </div>
+                    </div>
+                    <div class="package-card">
+                        <div class="package-badge">Most Popular</div>
+                        <div class="package-header">
+                            <h3>Comprehensive Care</h3>
+                            <div class="package-price">NPR 5,000</div>
+                            <div class="package-duration">One-time Service</div>
+                        </div>
+                        <div class="package-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Everything in Basic</li>
+                                <li><i class="fas fa-check"></i> Brake Inspection & Adjustment</li>
+                                <li><i class="fas fa-check"></i> Battery Health Check</li>
+                                <li><i class="fas fa-check"></i> Air Filter Replacement</li>
+                                <li><i class="fas fa-check"></i> Tire Rotation</li>
+                                <li><i class="fas fa-times"></i> AC Service</li>
+                            </ul>
+                            <a href="contact.html" class="btn" style="width: 100%; text-align: center;">Choose Plan</a>
+                        </div>
+                    </div>
+                    <div class="package-card">
+                        <div class="package-header">
+                            <h3>Premium Care</h3>
+                            <div class="package-price">NPR 8,500</div>
+                            <div class="package-duration">One-time Service</div>
+                        </div>
+                        <div class="package-features">
+                            <ul>
+                                <li><i class="fas fa-check"></i> Everything in Comprehensive</li>
+                                <li><i class="fas fa-check"></i> AC System Service</li>
+                                <li><i class="fas fa-check"></i> Fuel System Cleaning</li>
+                                <li><i class="fas fa-check"></i> Wheel Alignment</li>
+                                <li><i class="fas fa-check"></i> Electrical System Check</li>
+                                <li><i class="fas fa-check"></i> 30-Day Service Warranty</li>
+                            </ul>
+                            <a href="contact.html" class="btn" style="width: 100%; text-align: center;">Choose Plan</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Center -->
+            <div class="service-center">
+                <div class="center-content">
+                    <div class="center-image"></div>
+                    <div class="center-info">
+                        <h2>State-of-the-Art Service Center</h2>
+                        <p>Our modern service facility in Gulmi is equipped with the latest diagnostic tools and staffed by Mahindra-trained technicians to provide the highest quality service for your vehicle.</p>
+                        <p>We use only genuine Mahindra parts to ensure optimal performance and maintain your vehicle's warranty.</p>
+                        <div class="center-features">
+                            <div class="center-feature">
+                                <i class="fas fa-tools"></i>
+                                <div>
+                                    <h4>Advanced Equipment</h4>
+                                    <p>Latest diagnostic tools</p>
+                                </div>
+                            </div>
+                            <div class="center-feature">
+                                <i class="fas fa-user-graduate"></i>
+                                <div>
+                                    <h4>Certified Technicians</h4>
+                                    <p>Mahindra-trained experts</p>
+                                </div>
+                            </div>
+                            <div class="center-feature">
+                                <i class="fas fa-shield-alt"></i>
+                                <div>
+                                    <h4>Genuine Parts</h4>
+                                    <p>100% authentic components</p>
+                                </div>
+                            </div>
+                            <div class="center-feature">
+                                <i class="fas fa-clock"></i>
+                                <div>
+                                    <h4>Quick Service</h4>
+                                    <p>Minimal downtime</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Section -->
+            <div class="faq-section">
+                <div class="section-title">
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Common questions about our automotive services</p>
+                </div>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            How often should I service my Mahindra vehicle?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We recommend servicing your Mahindra every 10,000 km or 6 months, whichever comes first. However, specific intervals may vary based on your vehicle model and driving conditions. Consult your owner's manual or contact our service advisors for personalized recommendations.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Do you use genuine Mahindra parts?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we exclusively use genuine Mahindra parts for all repairs and services. This ensures optimal performance, maintains your vehicle's warranty, and guarantees the quality and fit of all components.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            How long does a typical service take?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>A basic service typically takes 2-3 hours, while more comprehensive services may require 4-6 hours. For major repairs, we provide a time estimate after diagnosis. We also offer express services for routine maintenance with prior appointment.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Do you offer pickup and drop service?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Yes, we offer free pickup and drop service within Gulmi municipality for all scheduled services. For areas outside Gulmi, nominal charges may apply. Contact our service center to arrange vehicle pickup.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            What is your service warranty policy?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>We provide a 30-day warranty on all labor and a 6-month warranty on genuine parts. Specific warranty terms may vary based on the service performed. Our service advisors will provide detailed warranty information for your specific service.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Can I get service for vehicles other than Mahindra?
+                            <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>While we specialize in Mahindra vehicles, our certified technicians are trained to service most makes and models. However, for optimal results with non-Mahindra vehicles, we recommend consulting with our service advisors first.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="cta">
+                <h2>Ready to Service Your Mahindra?</h2>
+                <p>Schedule your service appointment today and experience the Anjila AutoMobiles difference. Our team is ready to provide the professional care your vehicle deserves.</p>
+                <div class="hero-buttons">
+                    <a href="contact.html" class="btn">Book Service Now</a>
+                    <a href="tel:+97798XXXXXXX" class="btn btn-outline">Call: +977 98XXXXXXX</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Anjila AutoMobiles</h3>
+                    <p>Your trusted Mahindra partner in Gulmi, providing premium vehicles and exceptional service since 2010.</p>
+                    <div class="social-links">
+                         <a href="https://www.facebook.com/share/1a3s7zfHMZ/"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="vehicles.html">Our Vehicles</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><a href="#">Routine Maintenance</a></li>
+                        <li><a href="#">Body & Paint Repair</a></li>
+                        <li><a href="#">Engine Services</a></li>
+                        <li><a href="#">Electrical Systems</a></li>
+                        <li><a href="#">Tire Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 
+              Tamgas, Gulmi,Nepal</li>
+                        <li><i class="fas fa-phone"></i> +977 98XXXXXXX</li>
+                        <li><i class="fas fa-envelope"></i> anjilaauto915@gmail.com</li>
+                        <li><i class="fas fa-clock"></i> Sun-Fri: 9AM-6PM, Sat: 10AM-5PM</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Anjila AutoMobiles & Mahindra Showroom, Gulmi. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        const overlay = document.getElementById('overlay');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mainNav.classList.toggle('active');
+            overlay.classList.toggle('active');
+        });
+        
+        overlay.addEventListener('click', () => {
+            mainNav.classList.remove('active');
+            overlay.classList.remove('active');
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>

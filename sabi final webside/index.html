@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anjila AutoMobiles & Mahindra Showroom | Gulmi</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Reset and Base Styles */
+      * {
+          margin: 0;
+          padding: 0;
+          box-sizing: border-box;
+          font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+          --primary: #0047ab;
+          --secondary: #ff6b00;
+          --dark: #333;
+          --light: #f8f9fa;
+          --gray: #6c757d;
+      }
+
+      html {
+          scroll-behavior: smooth;
+      }
+
+      body {
+          background-color: #f5f5f5;
+          color: var(--dark);
+          line-height: 1.6;
+      }
+
+      .container {
+          width: 90%;
+          max-width: 1200px;
+          margin: 0 auto;
+          padding: 0 15px;
+      }
+
+      /* Header Styles */
+      header {
+          background-color: white;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          position: sticky;
+          top: 0;
+          z-index: 1000;
+      }
+
+      .header-top {
+          background-color: var(--primary);
+          color: white;
+          padding: 8px 0;
+          font-size: 0.9rem;
+      }
+
+      .header-top .container {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+      }
+
+      .contact-info {
+          display: flex;
+          gap: 20px;
+      }
+
+      .contact-info span {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+      }
+
+      .social-links {
+          display: flex;
+          gap: 15px;
+      }
+
+      .social-links a {
+          color: white;
+          transition: color 0.3s;
+      }
+
+      .social-links a:hover {
+          color: var(--secondary);
+      }
+
+      .main-header {
+          padding: 15px 0;
+      }
+
+      .main-header .container {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+      }
+
+      .logo {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+      }
+
+      .logo-img {
+          width: 70px;
+          height: 70px;
+          background: linear-gradient(135deg, var(--primary), #002d6e);
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-weight: bold;
+          font-size: 1.2rem;
+          position: relative;
+          overflow: hidden;
+      }
+
+      .logo-img::before {
+          content: "";
+          position: absolute;
+          width: 100%;
+          height: 100%;
+          background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M0,0 L100,0 L100,100 L0,100 Z' fill='none' stroke='rgba(255,255,255,0.1)' stroke-width='2'/%3E%3C/svg%3E");
+      }
+
+      .logo-text h1 {
+          font-size: 1.5rem;
+          color: var(--primary);
+      }
+
+      .logo-text p {
+          font-size: 0.9rem;
+          color: var(--gray);
+      }
+
+      nav ul {
+          display: flex;
+          list-style: none;
+          gap: 25px;
+      }
+
+      nav a {
+          text-decoration: none;
+          color: var(--dark);
+          font-weight: 600;
+          transition: color 0.3s;
+          position: relative;
+      }
+
+      nav a:hover, nav a.active {
+          color: var(--primary);
+      }
+
+      nav a::after {
+          content: '';
+          position: absolute;
+          bottom: -5px;
+          left: 0;
+          width: 0;
+          height: 2px;
+          background-color: var(--primary);
+          transition: width 0.3s;
+      }
+
+      nav a:hover::after, nav a.active::after {
+          width: 100%;
+      }
+
+      .mobile-menu-btn {
+          display: none;
+          background: none;
+          border: none;
+          font-size: 1.5rem;
+          cursor: pointer;
+          color: var(--primary);
+      }
+
+      /* Hero Section */
+      .hero {
+          background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1593941707882-a5bba5331f6a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+          background-size: cover;
+          background-position: center;
+          color: white;
+          padding: 100px 0;
+          text-align: center;
+      }
+
+      .hero h2 {
+          font-size: 2.5rem;
+          margin-bottom: 20px;
+      }
+
+      .hero p {
+          font-size: 1.2rem;
+          max-width: 700px;
+          margin: 0 auto 30px;
+      }
+
+      .btn {
+          display: inline-block;
+          padding: 12px 30px;
+          background-color: var(--secondary);
+          color: white;
+          text-decoration: none;
+          border-radius: 5px;
+          font-weight: 600;
+          transition: all 0.3s;
+          border: none;
+          cursor: pointer;
+      }
+
+      .btn:hover {
+          background-color: #e05a00;
+          transform: translateY(-3px);
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .btn-outline {
+          background-color: transparent;
+          border: 2px solid white;
+      }
+
+      .btn-outline:hover {
+          background-color: white;
+          color: var(--primary);
+      }
+
+      /* Features Section */
+      .features {
+          padding: 80px 0;
+          background-color: white;
+      }
+
+      .section-title {
+          text-align: center;
+          margin-bottom: 50px;
+      }
+
+      .section-title h2 {
+          font-size: 2rem;
+          color: var(--primary);
+          margin-bottom: 15px;
+          position: relative;
+          display: inline-block;
+      }
+
+      .section-title h2::after {
+          content: '';
+          position: absolute;
+          bottom: -10px;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 80px;
+          height: 3px;
+          background-color: var(--secondary);
+      }
+
+      .section-title p {
+          color: var(--gray);
+          max-width: 700px;
+          margin: 0 auto;
+      }
+
+      .features-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 30px;
+      }
+
+      .feature-card {
+          background-color: var(--light);
+          padding: 30px;
+          border-radius: 8px;
+          text-align: center;
+          transition: transform 0.3s, box-shadow 0.3s;
+          border-top: 4px solid var(--primary);
+      }
+
+      .feature-card:hover {
+          transform: translateY(-10px);
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .feature-icon {
+          font-size: 2.5rem;
+          color: var(--primary);
+          margin-bottom: 20px;
+      }
+
+      .feature-card h3 {
+          margin-bottom: 15px;
+          color: var(--dark);
+      }
+
+      /* Vehicles Section */
+      .vehicles {
+          padding: 80px 0;
+          background-color: #f8f9fa;
+      }
+
+      .vehicles-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 30px;
+      }
+
+      .vehicle-card {
+          background-color: white;
+          border-radius: 8px;
+          overflow: hidden;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+          transition: transform 0.3s;
+      }
+
+      .vehicle-card:hover {
+          transform: translateY(-5px);
+      }
+
+      .vehicle-img {
+          height: 200px;
+          background-color: #ddd;
+          background-size: cover;
+          background-position: center;
+      }
+
+      .vehicle-info {
+          padding: 20px;
+      }
+
+      .vehicle-info h3 {
+          margin-bottom: 10px;
+          color: var(--primary);
+      }
+
+      .vehicle-info p {
+          color: var(--gray);
+          margin-bottom: 15px;
+          font-size: 0.9rem;
+      }
+
+      .vehicle-price {
+          font-weight: bold;
+          color: var(--secondary);
+          font-size: 1.2rem;
+          margin-bottom: 15px;
+      }
+
+      /* Services Section */
+      .services {
+          padding: 80px 0;
+          background-color: white;
+      }
+
+      .services-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 30px;
+      }
+
+      .service-card {
+          background-color: var(--light);
+          padding: 30px;
+          border-radius: 8px;
+          display: flex;
+          gap: 20px;
+          align-items: flex-start;
+          transition: transform 0.3s;
+      }
+
+      .service-card:hover {
+          transform: translateY(-5px);
+      }
+
+      .service-icon {
+          font-size: 2rem;
+          color: var(--primary);
+          flex-shrink: 0;
+      }
+
+      .service-content h3 {
+          margin-bottom: 10px;
+          color: var(--dark);
+      }
+
+      /* Support Section */
+      .support {
+          padding: 80px 0;
+          background: linear-gradient(135deg, var(--primary) 0%, #002d6e 100%);
+          color: white;
+          text-align: center;
+      }
+
+      .support h2 {
+          font-size: 2.2rem;
+          margin-bottom: 20px;
+      }
+
+      .support p {
+          max-width: 700px;
+          margin: 0 auto 30px;
+          font-size: 1.1rem;
+      }
+
+      .support-features {
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+          gap: 40px;
+          margin-top: 40px;
+      }
+
+      .support-feature {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          max-width: 200px;
+      }
+
+      .support-feature i {
+          font-size: 2.5rem;
+          margin-bottom: 15px;
+          color: var(--secondary);
+      }
+
+      /* Testimonials Section */
+      .testimonials {
+          padding: 80px 0;
+          background-color: #f8f9fa;
+      }
+
+      .testimonials-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 30px;
+      }
+
+      .testimonial-card {
+          background-color: white;
+          padding: 30px;
+          border-radius: 8px;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+          position: relative;
+      }
+
+      .testimonial-card::before {
+    content: "";
+    position: absolute;
+    top: 20px;
+    left: 20px;
+
+    font-size: 3rem;
+    color: var(--primary);
+    opacity: 0.2;
+    font-family: Georgia, serif;
+}
+
+      .testimonial-text {
+          margin-bottom: 20px;
+          font-style: italic;
+      }
+
+      .testimonial-author {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+      }
+
+      .author-avatar {
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          background-color: var(--primary);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-weight: bold;
+      }
+
+      .author-info h4 {
+          margin-bottom: 5px;
+          color: var(--primary);
+      }
+
+      .author-info p {
+          color: var(--gray);
+          font-size: 0.9rem;
+      }
+
+      /* CTA Section */
+      .cta {
+          padding: 80px 0;
+          background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+          background-size: cover;
+          background-position: center;
+          color: white;
+          text-align: center;
+      }
+
+      .cta h2 {
+          font-size: 2.2rem;
+          margin-bottom: 20px;
+      }
+
+      .cta p {
+          max-width: 700px;
+          margin: 0 auto 30px;
+          font-size: 1.1rem;
+      }
+
+      /* Footer */
+      footer {
+          background-color: var(--dark);
+          color: white;
+          padding: 60px 0 20px;
+      }
+
+      .footer-content {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+          gap: 40px;
+          margin-bottom: 40px;
+      }
+
+      .footer-column h3 {
+          color: var(--secondary);
+          margin-bottom: 20px;
+          font-size: 1.2rem;
+      }
+
+      .footer-column ul {
+          list-style: none;
+      }
+
+      .footer-column ul li {
+          margin-bottom: 10px;
+      }
+
+      .footer-column ul li a {
+          color: #bbb;
+          text-decoration: none;
+          transition: color 0.3s;
+      }
+
+      .footer-column ul li a:hover {
+          color: white;
+      }
+
+      .copyright {
+          text-align: center;
+          padding-top: 20px;
+          border-top: 1px solid #444;
+          color: #bbb;
+          font-size: 0.9rem;
+      }
+
+      /* Responsive Styles */
+      @media (max-width: 992px) {
+          nav ul {
+              gap: 15px;
+          }
+
+          .hero h2 {
+              font-size: 2rem;
+          }
+      }
+
+      @media (max-width: 768px) {
+          .mobile-menu-btn {
+              display: block;
+          }
+
+          nav {
+              position: fixed;
+              top: 0;
+              right: -300px;
+              width: 280px;
+              height: 100vh;
+              background-color: white;
+              box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+              transition: right 0.3s;
+              z-index: 1001;
+              padding: 80px 20px 20px;
+          }
+
+          nav.active {
+              right: 0;
+          }
+
+          nav ul {
+              flex-direction: column;
+              gap: 0;
+          }
+
+          nav ul li {
+              margin-bottom: 15px;
+          }
+
+          .overlay {
+              position: fixed;
+              top: 0;
+              left: 0;
+              width: 100%;
+              height: 100%;
+              background-color: rgba(0, 0, 0, 0.5);
+              z-index: 1000;
+              display: none;
+          }
+
+          /* .overlay.active {
+              display: block;
+          } */
+
+          .header-top .container {
+              flex-direction: column;
+              gap: 10px;
+          }
+
+          .contact-info {
+              flex-direction: column;
+              gap: 5px;
+              text-align: center;
+          }
+
+          .hero {
+              padding: 80px 0;
+          }
+
+          .hero h2 {
+              font-size: 1.8rem;
+          }
+
+          .hero p {
+              font-size: 1rem;
+          }
+      }
+
+      @media (max-width: 576px) {
+          .logo {
+              flex-direction: column;
+              text-align: center;
+              gap: 10px;
+          }
+
+          .logo-text h1 {
+              font-size: 1.3rem;
+          }
+
+          .section-title h2 {
+              font-size: 1.7rem;
+          }
+
+          .feature-card, .service-card {
+              padding: 20px;
+          }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <!-- <div class="header-top">
+        <div class="container">
+          <div class="contact-info">
+            <span><i class="fas fa-phone"></i> +977 98XXXXXXX</span>
+            <span
+              ><i class="fas fa-envelope"></i> anjilaauto915@gmail.com</span
+            >
+            <span
+              ><i class="fas fa-map-marker-alt"></i> 
+              Tamgas, Gulmi,Nepal</span
+            >
+          </div>
+          <div class="social-links">
+             <a href="https://www.facebook.com/share/1a3s7zfHMZ/"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div> -->
+      <div class="main-header">
+        <div class="container">
+          <div class="logo">
+            <div class="logo-img">
+                <img src="logo.png" alt="Anjila Automobiles Logo" width="240" height="80" />
+
+            </div>
+            <div class="logo-text">
+              <h1>Anjila AutoMobiles</h1>
+              <p>Mahindra Showroom, Gulmi</p>
+            </div>
+          </div>
+          <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+          </button>
+          <nav id="mainNav">
+            <ul>
+              <li><a href="index.html" class="active">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="vehicles.html">Our Vehicles</a></li>
+              <li><a href="service.html">Services</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h2>Your Trusted Mahindra Partner in Gulmi</h2>
+        <p>
+          Experience the legendary strength of Mahindra. From rugged SUVs to
+          reliable commercial vehicles, we bring power and performance to your
+          doorstep.
+        </p>
+        <div class="hero-buttons">
+          <a href="vehicles.html" class="btn">View Our Vehicles</a>
+          <a href="contact.html" class="btn btn-outline">Book a Test Drive</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Choose Anjila AutoMobiles?</h2>
+          <p>
+            We are committed to providing the best automotive experience in
+            Gulmi with our premium services and customer-centric approach.
+          </p>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-shield-alt"></i>
+            </div>
+            <h3>Authorized Dealer</h3>
+            <p>
+              100% genuine Mahindra vehicles with full manufacturer warranty and
+              support.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <h3>Expert Service</h3>
+            <p>
+              Mahindra-trained technicians using genuine parts for all repairs
+              and maintenance.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-hand-holding-usd"></i>
+            </div>
+            <h3>Easy Finance</h3>
+            <p>
+              Tailored finance solutions with partnerships with leading banks in
+              Nepal.
+            </p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">
+              <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <h3>Local Expertise</h3>
+            <p>
+              We understand Gulmi's terrain and your vehicle needs better than
+              anyone.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vehicles Section -->
+    <section class="vehicles">
+      <div class="container">
+        <div class="section-title">
+          <h2>Featured Mahindra Vehicles</h2>
+          <p>
+            Explore the full range of genuine Mahindra vehicles available right
+            here in Gulmi.
+          </p>
+        </div>
+        <div class="vehicles-grid">
+          <div class="vehicle-card">
+            <div
+              class="vehicle-img"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1603587070813-50d0d0d0d0e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');
+              "
+            ></div>
+            <div class="vehicle-info">
+              <h3>Mahindra Scorpio-N</h3>
+              <p>
+                The ultimate SUV with rugged performance and premium features.
+              </p>
+              <div class="vehicle-price">Starting at NPR 45,00,000</div>
+              <a href="vehicles.html" class="btn">View Details</a>
+            </div>
+          </div>
+          <div class="vehicle-card">
+            <div
+              class="vehicle-img"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');
+              "
+            ></div>
+            <div class="vehicle-info">
+              <h3>Mahindra XUV700</h3>
+              <p>
+                Sophisticated power with advanced technology and luxurious
+                comfort.
+              </p>
+              <div class="vehicle-price">Starting at NPR 55,00,000</div>
+              <a href="vehicles.html" class="btn">View Details</a>
+            </div>
+          </div>
+          <div class="vehicle-card">
+            <div
+              class="vehicle-img"
+              style="
+                background-image: url('https://images.unsplash.com/photo-1603587070813-50d0d0d0d0e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80');
+              "
+            ></div>
+            <div class="vehicle-info">
+              <h3>Mahindra Thar</h3>
+              <p>
+                The legendary off-roader built for adventure and extreme
+                conditions.
+              </p>
+              <div class="vehicle-price">Starting at NPR 25,00,000</div>
+              <a href="vehicles.html" class="btn">View Details</a>
+            </div>
+          </div>
+        </div>
+        <div style="text-align: center; margin-top: 40px">
+          <a href="vehicles.html" class="btn">View All Vehicles</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services">
+      <div class="container">
+        <div class="section-title">
+          <h2>Our Services</h2>
+          <p>
+            Comprehensive automotive solutions to keep your Mahindra running at
+            its best.
+          </p>
+        </div>
+        <div class="services-grid">
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-car"></i>
+            </div>
+            <div class="service-content">
+              <h3>New Vehicle Sales</h3>
+              <p>
+                Expert guidance to help you choose the perfect Mahindra for your
+                needs with a transparent buying process.
+              </p>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-tools"></i>
+            </div>
+            <div class="service-content">
+              <h3>Service & Maintenance</h3>
+              <p>
+                State-of-the-art service center with genuine parts and certified
+                technicians to keep your vehicle in peak condition.
+              </p>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-file-invoice-dollar"></i>
+            </div>
+            <div class="service-content">
+              <h3>Finance & Insurance</h3>
+              <p>
+                Customized finance solutions and insurance packages from leading
+                providers to make ownership easy.
+              </p>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-cogs"></i>
+            </div>
+            <div class="service-content">
+              <h3>Genuine Parts</h3>
+              <p>
+                Complete inventory of authentic Mahindra spare parts and
+                accessories for all your needs.
+              </p>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-road"></i>
+            </div>
+            <div class="service-content">
+              <h3>24/7 Roadside Assistance</h3>
+              <p>
+                Round-the-clock support for emergencies, breakdowns, and
+                roadside issues across Gulmi and surrounding areas.
+              </p>
+            </div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">
+              <i class="fas fa-home"></i>
+            </div>
+            <div class="service-content">
+              <h3>Free Home Delivery</h3>
+              <p>
+                We deliver your new Mahindra directly to your doorstep anywhere
+                in Gulmi with all paperwork completed.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support Section -->
+    <section class="support">
+      <div class="container">
+        <h2>24/7 Customer Support</h2>
+        <p>
+          Your peace of mind is our priority. We offer round-the-clock
+          assistance for emergencies and dedicated support for all your
+          automotive needs.
+        </p>
+        <a href="contact.html" class="btn">Contact Us Now</a>
+
+        <div class="support-features">
+          <div class="support-feature">
+            <i class="fas fa-phone-alt"></i>
+            <h3>Emergency Helpline</h3>
+            <p>Call us anytime for roadside assistance and emergencies</p>
+          </div>
+          <div class="support-feature">
+            <i class="fas fa-wrench"></i>
+            <h3>Quick Service</h3>
+            <p>Fast and efficient service with minimal downtime</p>
+          </div>
+          <div class="support-feature">
+            <i class="fas fa-headset"></i>
+            <h3>Expert Advice</h3>
+            <p>Professional guidance for all your vehicle queries</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+      <div class="container">
+        <div class="section-title">
+          <h2>What Our Customers Say</h2>
+          <p>
+            Hear from our satisfied customers about their experience with Anjila
+            AutoMobiles
+          </p>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "I purchased my Mahindra Scorpio from Anjila AutoMobiles last year
+              and the experience has been exceptional. Their after-sales service
+              is outstanding!"
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">RS</div>
+              <div class="author-info">
+                <h4>Ramesh Shrestha</h4>
+                <p>Business Owner, Tamrasi</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "The team at Anjila AutoMobiles helped me get the perfect
+              financing for my Mahindra XUV700. Their knowledge of local terrain
+              and vehicle capabilities is impressive."
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">SP</div>
+              <div class="author-info">
+                <h4>Sunita Poudel</h4>
+                <p>Teacher, Resunga</p>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-text">
+              "I've been getting my Mahindra serviced here for 3 years. Their
+              technicians are skilled and always use genuine parts. Highly
+              recommended!"
+            </div>
+            <div class="testimonial-author">
+              <div class="author-avatar">AK</div>
+              <div class="author-info">
+                <h4>Anil KC</h4>
+                <p>Farmer, Musikot</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+      <div class="container">
+        <h2>Ready to Drive Your Dream Mahindra?</h2>
+        <p>
+          Visit our showroom in Gulmi today or contact us to schedule a test
+          drive. Our team is ready to help you find the perfect vehicle for your
+          needs.
+        </p>
+        <div class="hero-buttons">
+          <a href="contact.html" class="btn">Contact Us Now</a>
+          <a href="vehicles.html" class="btn btn-outline">Browse Vehicles</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-column">
+            <h3>Anjila AutoMobiles</h3>
+            <p>
+              Your trusted Mahindra partner in Gulmi, providing premium vehicles
+              and exceptional service since 2010.
+            </p>
+            <div class="social-links">
+               <a href="https://www.facebook.com/share/1a3s7zfHMZ/"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+              <a href="#"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+          <div class="footer-column">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#">Home</a></li>
+              <li><a href="about.html">About Us</a></li>
+              <li><a href="vehicles.html">Our Vehicles</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Our Services</h3>
+            <ul>
+              <li><a href="#">New Vehicle Sales</a></li>
+              <li><a href="#">Vehicle Service</a></li>
+              <li><a href="#">Genuine Parts</a></li>
+              <li><a href="#">Finance & Insurance</a></li>
+              <li><a href="#">24/7 Roadside Assistance</a></li>
+            </ul>
+          </div>
+          <div class="footer-column">
+            <h3>Contact Info</h3>
+            <ul>
+              <li>
+                <i class="fas fa-map-marker-alt"></i> Siddhartha Highway,
+                Tamrasi, Gulmi
+              </li>
+              <li><i class="fas fa-phone"></i> +977 98XXXXXXX</li>
+              <li>
+                <i class="fas fa-envelope"></i> anjilaauto915@gmail.com
+              </li>
+              <li>
+                <i class="fas fa-clock"></i> Sun-Fri: 9AM-6PM, Sat: 10AM-5PM
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="copyright">
+          <p>
+            &copy; 2023 Anjila AutoMobiles & Mahindra Showroom, Gulmi. All
+            Rights Reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile Menu Toggle
+      const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+      const mainNav = document.getElementById("mainNav");
+      const overlay = document.getElementById("overlay");
+
+      mobileMenuBtn.addEventListener("click", () => {
+        mainNav.classList.toggle("active");
+        overlay.classList.toggle("active");
+      });
+
+      overlay.addEventListener("click", () => {
+        mainNav.classList.remove("active");
+        overlay.classList.remove("active");
+      });
+    </script>
+  </body>
+</html>
